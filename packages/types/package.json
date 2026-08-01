@@ -12,15 +12,25 @@
   },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
   },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\""
   },
   "devDependencies": {
     "@jainparichay/config-typescript": "workspace:*",
     "eslint": "catalog:dev-tools",
+    "tsup": "catalog:",
     "typescript": "catalog:"
   }
 }

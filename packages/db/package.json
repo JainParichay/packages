@@ -22,7 +22,8 @@
   "files": [
     "dist",
     "prisma",
-    "prisma.config.ts"
+    "prisma.config.ts",
+    "src"
   ],
   "scripts": {
     "build": "prisma generate && rm -rf dist && tsc -p tsconfig.build.json",
