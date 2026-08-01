@@ -1,0 +1,26 @@
+{
+  "name": "@jainparichay/types",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JainParichay/packages.git",
+    "directory": "packages/types"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.ts\""
+  },
+  "devDependencies": {
+    "@jainparichay/config-typescript": "workspace:*",
+    "eslint": "catalog:dev-tools",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@jainparichay/db",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JainParichay/packages.git",
+    "directory": "packages/db"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "prisma",
+    "prisma.config.ts"
+  ],
+  "scripts": {
+    "build": "prisma generate && rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "pnpm run build",
+    "lint": "eslint \"src/**/*.ts\" \"prisma.config.ts\"",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "catalog:",
+    "@prisma/client": "catalog:",
+    "dotenv": "^17.4.2",
+    "pg": "catalog:",
+    "prisma": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pg": "^8.20.0",
+    "@jainparichay/config-typescript": "workspace:*",
+    "eslint": "catalog:dev-tools",
+    "typescript": "catalog:"
+  }
+}

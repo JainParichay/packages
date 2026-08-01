@@ -1,0 +1,27 @@
+{
+  "name": "@jainparichay/config-typescript",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JainParichay/packages.git",
+    "directory": "packages/config-typescript"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "exports": {
+    "./base.json": "./base.json",
+    "./node.json": "./node.json",
+    "./react-library.json": "./react-library.json",
+    "./astro.json": "./astro.json",
+    "./nestjs.json": "./nestjs.json"
+  },
+  "files": [
+    "base.json",
+    "node.json",
+    "react-library.json",
+    "astro.json",
+    "nestjs.json"
+  ]
+}

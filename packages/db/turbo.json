@@ -1,0 +1,7 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": { "env": ["DATABASE_URL"] },
+    "typecheck": { "env": ["DATABASE_URL"] }
+  }
+}
