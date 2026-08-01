@@ -46,3 +46,7 @@ These packages hold generic, cross-app code only. An app may still keep its own 
 1. `pnpm changeset` — describe the change, pick bump levels.
 2. Merge the PR; the release workflow opens a "Version Packages" PR.
 3. Merge the version PR; packages publish automatically.
+
+> **How releasing actually works here.** `changesets/action` publishes whenever there are **no** pending changesets — it treats the versions currently in `package.json` as ready to ship. Always land your changeset in the same push as your code, and let the generated Version Packages PR perform the version bump.
+>
+> Because of that, the `version` field in every `package.json` is owned by the changesets bot. Never edit a version by hand on `main`: the next push to `main` would publish it immediately, with no review step and no way to take it back. A published version can only be superseded, never corrected.
