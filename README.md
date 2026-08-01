@@ -25,6 +25,8 @@ If the app sets `minimumReleaseAge`, also add `minimumReleaseAgeExclude: ['@jain
 
 Then: `pnpm add @jainparichay/db @jainparichay/types`
 
+These packages are ESM-only (except `@jainparichay/ui`, which ships both ESM and CommonJS). From a CommonJS app, load them with `await import('@jainparichay/…')`.
+
 ## Using @jainparichay/db
 
 The package ships its Prisma schema. `DATABASE_URL` is required — there is no fallback. After install, generate the client:
