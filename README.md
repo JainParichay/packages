@@ -2,15 +2,15 @@
 
 Shared `@jainparichay/*` packages for all JainParichay apps, published to GitHub Packages.
 
-| Package | What it is |
-| --- | --- |
-| `@jainparichay/db` | Prisma 7 client + schema + migrations (PostgreSQL) |
-| `@jainparichay/types` | Shared TypeScript contracts |
-| `@jainparichay/ui` | Shared React components (CVA + Tailwind) |
-| `@jainparichay/i18n` | Localization helpers |
-| `@jainparichay/storage` | Storage helpers |
-| `@jainparichay/ai` | OpenAI-compatible client wrapper |
-| `@jainparichay/config-typescript` | Reusable tsconfig presets |
+| Package                           | What it is                                         |
+| --------------------------------- | -------------------------------------------------- |
+| `@jainparichay/db`                | Prisma 7 client + schema + migrations (PostgreSQL) |
+| `@jainparichay/types`             | Shared TypeScript contracts                        |
+| `@jainparichay/ui`                | Shared React components (CVA + Tailwind)           |
+| `@jainparichay/i18n`              | Localization helpers                               |
+| `@jainparichay/storage`           | Storage helpers                                    |
+| `@jainparichay/ai`                | OpenAI-compatible client wrapper                   |
+| `@jainparichay/config-typescript` | Reusable tsconfig presets                          |
 
 ## Installing in an app
 
