@@ -14,12 +14,17 @@ Shared `@jainparichay/*` packages for all JainParichay apps, published to GitHub
 
 ## Installing in an app
 
-GitHub Packages requires a token even for public packages. Create a classic PAT with `read:packages`, export it as `NODE_AUTH_TOKEN`, and add to the app's `.npmrc`:
+GitHub Packages requires a token even for public packages. The app's committed `.npmrc` should carry the registry mapping only:
 
 ```
 @jainparichay:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
+
+Do not put the token in that file. It's committed to the repo, and pnpm deliberately refuses to expand environment variables in credentials that come from a project-level `.npmrc` — putting `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}` there will fail with a 401, not read the variable. Supply the token from a trusted source instead:
+
+- **Local development**, once per machine: `pnpm config set "//npm.pkg.github.com/:_authToken" "<your PAT>"` (a classic PAT with `read:packages`). This writes to your user-level `~/.npmrc`, which pnpm does trust to expand.
+- **GitHub Actions**: use `actions/setup-node@v7` with `registry-url: https://npm.pkg.github.com`, and set `NODE_AUTH_TOKEN` from a secret on the install step — this is the mechanism this repo's own `release.yml` already uses successfully.
+- **Docker or a deploy server**: write the user-level file at build/deploy time from a secret, e.g. `echo "//npm.pkg.github.com/:_authToken=$NODE_AUTH_TOKEN" > ~/.npmrc`, never committed and never baked into an image layer.
 
 If the app sets `minimumReleaseAge`, also add `minimumReleaseAgeExclude: ['@jainparichay/*']` — otherwise new releases are unresolvable until the buffer elapses.
 
