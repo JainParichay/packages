@@ -5,10 +5,7 @@ Browser storage helpers for frontend code.
 ## localStorage
 
 ```ts
-import {
-  readLocalStorage,
-  writeLocalStorage,
-} from '@jainparichay/storage';
+import { readLocalStorage, writeLocalStorage } from '@jainparichay/storage';
 
 writeLocalStorage('theme', 'dark');
 const theme = readLocalStorage('theme', 'light');
@@ -20,7 +17,7 @@ const theme = readLocalStorage('theme', 'light');
 import { createIndexedDbStore } from '@jainparichay/storage';
 
 const preferences = createIndexedDbStore({
-  databaseName: 'workspace-starter',
+  databaseName: 'jainparichay',
   storeName: 'preferences',
 });
 
