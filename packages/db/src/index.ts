@@ -1,2 +1,6 @@
-export { prisma } from './client.js';
-export * from '@prisma/client';
+export {
+  createDatabaseClient,
+  createPgAdapter,
+  requireDatabaseUrl,
+  type DatabaseClientOptions,
+} from './client.js';

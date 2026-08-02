@@ -21,25 +21,16 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "prisma",
-    "prisma.config.ts",
     "src"
   ],
   "scripts": {
-    "build": "prisma generate && rm -rf dist && tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "pnpm run build",
-    "lint": "eslint \"src/**/*.ts\" \"prisma.config.ts\"",
-    "db:generate": "prisma generate",
-    "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
-    "db:studio": "prisma studio"
+    "lint": "eslint \"src/**/*.ts\""
   },
   "dependencies": {
     "@prisma/adapter-pg": "catalog:",
-    "@prisma/client": "catalog:",
-    "dotenv": "^17.4.2",
-    "pg": "catalog:",
-    "prisma": "catalog:"
+    "pg": "catalog:"
   },
   "devDependencies": {
     "@types/node": "catalog:",

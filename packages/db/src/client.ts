@@ -1,24 +1,44 @@
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient } from '@prisma/client';
 
-function createPrismaClient() {
-  const connectionString = process.env.DATABASE_URL;
+export interface DatabaseClientOptions {
+  connectionString?: string;
+  globalKey?: string;
+  cacheInDevelopment?: boolean;
+}
 
-  if (!connectionString) {
+export function requireDatabaseUrl(connectionString?: string): string {
+  const url = connectionString ?? process.env.DATABASE_URL;
+
+  if (!url) {
     throw new Error('DATABASE_URL is not set');
   }
 
-  const adapter = new PrismaPg({ connectionString });
-
-  return new PrismaClient({ adapter });
+  return url;
 }
 
-const globalForPrisma = globalThis as typeof globalThis & {
-  prisma?: PrismaClient;
-};
+export function createPgAdapter(connectionString?: string): PrismaPg {
+  return new PrismaPg({
+    connectionString: requireDatabaseUrl(connectionString),
+  });
+}
 
-export const prisma = globalForPrisma.prisma ?? createPrismaClient();
+export function createDatabaseClient<TClient>(
+  create: (adapter: PrismaPg) => TClient,
+  options: DatabaseClientOptions = {},
+): TClient {
+  const { globalKey = 'prisma', cacheInDevelopment = true } = options;
+  const globalStore = globalThis as typeof globalThis & Record<string, unknown>;
+  const cached = globalStore[globalKey] as TClient | undefined;
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPrisma.prisma = prisma;
+  if (cached) {
+    return cached;
+  }
+
+  const client = create(createPgAdapter(options.connectionString));
+
+  if (cacheInDevelopment && process.env.NODE_ENV !== 'production') {
+    globalStore[globalKey] = client;
+  }
+
+  return client;
 }
