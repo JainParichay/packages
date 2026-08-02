@@ -5,12 +5,16 @@ Shared `@jainparichay/*` packages for all JainParichay apps, published to GitHub
 | Package                           | What it is                                                   |
 | --------------------------------- | ------------------------------------------------------------ |
 | `@jainparichay/db`                | PostgreSQL connection handler (bring your own Prisma schema) |
-| `@jainparichay/types`             | Shared TypeScript contracts                                  |
 | `@jainparichay/ui`                | Shared React components (CVA + Tailwind)                     |
 | `@jainparichay/i18n`              | Localization helpers                                         |
 | `@jainparichay/storage`           | Storage helpers                                              |
 | `@jainparichay/ai`                | OpenAI-compatible client wrapper                             |
 | `@jainparichay/config-typescript` | Reusable tsconfig presets                                    |
+
+> These packages contain **mechanism only** — no database schemas, no domain
+> types, no visual design. Anything specific to one app's data model or brand
+> belongs in that app. `@jainparichay/types` was removed for this reason: its
+> contents were one app's domain.
 
 ## Installing in an app
 
@@ -28,7 +32,7 @@ Do not put the token in that file. It's committed to the repo, and pnpm delibera
 
 If the app sets `minimumReleaseAge`, also add `minimumReleaseAgeExclude: ['@jainparichay/*']` — otherwise new releases are unresolvable until the buffer elapses.
 
-Then: `pnpm add @jainparichay/db @jainparichay/types`
+Then: `pnpm add @jainparichay/db @jainparichay/ui`
 
 These packages are ESM-only (except `@jainparichay/ui`, which ships both ESM and CommonJS). From a CommonJS app, load them with `await import('@jainparichay/…')`.
 
