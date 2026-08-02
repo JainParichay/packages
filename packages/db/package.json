@@ -13,19 +13,26 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
-  "main": "./dist/index.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "src"
   ],
   "scripts": {
-    "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "typecheck": "pnpm run build",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint \"src/**/*.ts\"",
     "test": "pnpm build && node --test tests/*.test.mjs"
   },
@@ -37,6 +44,7 @@
     "@types/node": "catalog:",
     "@jainparichay/config-typescript": "workspace:*",
     "eslint": "catalog:dev-tools",
+    "tsup": "catalog:",
     "typescript": "catalog:"
   }
 }
