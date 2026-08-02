@@ -26,15 +26,15 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "pnpm run build",
-    "lint": "eslint \"src/**/*.ts\""
+    "lint": "eslint \"src/**/*.ts\"",
+    "test": "pnpm build && node --test tests/*.test.mjs"
   },
-  "dependencies": {
-    "@prisma/adapter-pg": "catalog:",
-    "pg": "catalog:"
+  "peerDependencies": {
+    "@prisma/adapter-pg": "^7.0.0 || ^8.0.0"
   },
   "devDependencies": {
+    "@prisma/adapter-pg": "catalog:",
     "@types/node": "catalog:",
-    "@types/pg": "^8.20.0",
     "@jainparichay/config-typescript": "workspace:*",
     "eslint": "catalog:dev-tools",
     "typescript": "catalog:"

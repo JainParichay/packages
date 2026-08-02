@@ -2,15 +2,15 @@
 
 Shared `@jainparichay/*` packages for all JainParichay apps, published to GitHub Packages.
 
-| Package                           | What it is                                         |
-| --------------------------------- | -------------------------------------------------- |
-| `@jainparichay/db`                | Prisma 7 client + schema + migrations (PostgreSQL) |
-| `@jainparichay/types`             | Shared TypeScript contracts                        |
-| `@jainparichay/ui`                | Shared React components (CVA + Tailwind)           |
-| `@jainparichay/i18n`              | Localization helpers                               |
-| `@jainparichay/storage`           | Storage helpers                                    |
-| `@jainparichay/ai`                | OpenAI-compatible client wrapper                   |
-| `@jainparichay/config-typescript` | Reusable tsconfig presets                          |
+| Package                           | What it is                                                   |
+| --------------------------------- | ------------------------------------------------------------ |
+| `@jainparichay/db`                | PostgreSQL connection handler (bring your own Prisma schema) |
+| `@jainparichay/types`             | Shared TypeScript contracts                                  |
+| `@jainparichay/ui`                | Shared React components (CVA + Tailwind)                     |
+| `@jainparichay/i18n`              | Localization helpers                                         |
+| `@jainparichay/storage`           | Storage helpers                                              |
+| `@jainparichay/ai`                | OpenAI-compatible client wrapper                             |
+| `@jainparichay/config-typescript` | Reusable tsconfig presets                                    |
 
 ## Installing in an app
 
@@ -34,13 +34,24 @@ These packages are ESM-only (except `@jainparichay/ui`, which ships both ESM and
 
 ## Using @jainparichay/db
 
-The package ships its Prisma schema. `DATABASE_URL` is required — there is no fallback. After install, generate the client:
+This package only handles the database connection — it owns no schema. Each consuming app defines its own `prisma/schema.prisma`, runs its own `prisma generate`, and passes its own generated `PrismaClient` in:
 
-```
-pnpm exec prisma generate --schema node_modules/@jainparichay/db/prisma/schema.prisma
+```ts
+import { createDatabaseClient } from '@jainparichay/db';
+import { PrismaClient } from '@prisma/client'; // the app's own generated client
+
+export const db = createDatabaseClient(
+  (adapter) => new PrismaClient({ adapter }),
+);
 ```
 
-Apply migrations at deploy time with `prisma migrate deploy` and the same `--schema` path.
+`createDatabaseClient` validates `DATABASE_URL` (or an explicit `connectionString` option), builds a `PrismaPg` adapter, and — outside production — caches the resulting client on `globalThis` so hot reloads don't open a new connection pool each time. Pass `cache: false` to opt out, or a `globalKey` to namespace multiple databases in one process (e.g. when Astro and NestJS share a process but talk to different databases). Call `resetDatabaseClient` with the same `connectionString` or `globalKey` to clear a cached entry, which is useful between test files.
+
+`@prisma/adapter-pg` is a peer dependency of this package — install it in the app alongside `@prisma/client` and `prisma`, matching major versions. The package re-exports its `PrismaPg` type so callbacks can be typed from the app's own installed copy:
+
+```ts
+import { createDatabaseClient, type PrismaPg } from '@jainparichay/db';
+```
 
 ## App-local packages
 

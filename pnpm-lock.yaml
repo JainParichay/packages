@@ -21,9 +21,6 @@ catalogs:
     openai:
       specifier: ^6.49.0
       version: 6.49.0
-    pg:
-      specifier: ^8.22.0
-      version: 8.22.0
     react:
       specifier: ^19.2.8
       version: 19.2.8
@@ -107,23 +104,16 @@ importers:
   packages/config-typescript: {}
 
   packages/db:
-    dependencies:
-      '@prisma/adapter-pg':
-        specifier: 'catalog:'
-        version: 7.9.0
-      pg:
-        specifier: 'catalog:'
-        version: 8.22.0
     devDependencies:
       '@jainparichay/config-typescript':
         specifier: workspace:*
         version: link:../config-typescript
+      '@prisma/adapter-pg':
+        specifier: 'catalog:'
+        version: 7.9.0
       '@types/node':
         specifier: 'catalog:'
         version: 26.1.1
-      '@types/pg':
-        specifier: ^8.20.0
-        version: 8.20.0
       eslint:
         specifier: catalog:dev-tools
         version: 10.8.0(jiti@2.7.0)
