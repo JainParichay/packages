@@ -34,7 +34,7 @@ If the app sets `minimumReleaseAge`, also add `minimumReleaseAgeExclude: ['@jain
 
 Then: `pnpm add @jainparichay/db @jainparichay/ui`
 
-These packages are ESM-only (except `@jainparichay/ui`, which ships both ESM and CommonJS). From a CommonJS app, load them with `await import('@jainparichay/…')`.
+`@jainparichay/db` and `@jainparichay/ui` ship both ESM and CommonJS (each has a `require` condition alongside `import`); the rest are ESM-only. From a CommonJS app depending on an ESM-only package, load it with `await import('@jainparichay/…')`.
 
 ## Using @jainparichay/db
 
@@ -50,6 +50,8 @@ export const db = createDatabaseClient(
 ```
 
 `createDatabaseClient` validates `DATABASE_URL` (or an explicit `connectionString` option), builds a `PrismaPg` adapter, and — outside production — caches the resulting client on `globalThis` so hot reloads don't open a new connection pool each time. Pass `cache: false` to opt out, or a `globalKey` to namespace multiple databases in one process (e.g. when Astro and NestJS share a process but talk to different databases). Call `resetDatabaseClient` with the same `connectionString` or `globalKey` to clear a cached entry, which is useful between test files.
+
+> **Caching is not unconditional.** The cache defaults to `cache: process.env.NODE_ENV !== 'production'` — it's on in development (to survive hot reloads) and **off in production**. The `globalThis` cache itself is shared correctly across the package's CJS and ESM entry points (both `require()` and `import` resolve to the same module-level state, so there's no dual-package hazard from the dual build). But with caching off, a process that loads _both_ entries — for example a graph where one dependency `require()`s `@jainparichay/db` and another `import`s it — will construct two separate `PrismaClient` instances and two separate connection pools under `NODE_ENV=production`, since nothing is deduplicating uncached calls. This isn't reachable in today's single-importer app graphs, but it becomes possible now that a `require` condition exists, so don't assume the singleton holds under `NODE_ENV=production` without checking whether every entry point in your dependency graph actually uses the same module condition.
 
 `@prisma/adapter-pg` is a peer dependency of this package — install it in the app alongside `@prisma/client` and `prisma`, matching major versions. The package re-exports its `PrismaPg` type so callbacks can be typed from the app's own installed copy:
 
