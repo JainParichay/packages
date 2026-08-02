@@ -49,25 +49,38 @@ test('caches per connection string: a different URL returns a different instance
 test('cache: false bypasses both the read and the write', () => {
   const url = 'postgres://cache-c';
 
+  // Seed a real cached entry first, mirroring the probe's actual sequence:
+  // without a pre-existing entry, an ungated read has nothing wrong to
+  // return and the assertion below would prove nothing about the read side.
+  const seeded = createDatabaseClient(() => marker('SEEDED'), {
+    connectionString: url,
+  });
+
   const c1 = createDatabaseClient(() => marker('C1'), {
     connectionString: url,
     cache: false,
   });
+
+  // Read bypass: must not hand back the pre-existing cached entry.
+  assert.notEqual(c1, seeded);
+  assert.equal(c1.label, 'C1');
+
   const c2 = createDatabaseClient(() => marker('C2'), {
     connectionString: url,
     cache: false,
   });
 
-  assert.notEqual(c1, c2);
+  assert.notEqual(c2, c1);
   assert.equal(c2.label, 'C2');
 
-  // A cache:false call must not have written an entry that a later,
-  // normally-cached call for the same URL could pick up.
+  // Write bypass: the cache:false calls above must not have overwritten
+  // the seeded entry either — a normal cached call still gets it back.
   const c3 = createDatabaseClient(() => marker('C3'), {
     connectionString: url,
   });
 
-  assert.equal(c3.label, 'C3');
+  assert.equal(c3, seeded);
+  assert.equal(c3.label, 'SEEDED');
 
   resetDatabaseClient({ connectionString: url });
 });
